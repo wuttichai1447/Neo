@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="th" style="height: auto; min-height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTECH - บริการพัฒนาเว็บไซต์ เว็บแอพพลิเคชั่น WordPress และ SEO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../cookie-consent.css">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+</head>
+<body style="height: auto; min-height: 100%;" class="bg-gray-50">
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="inline-flex items-center justify-center bg-red-600 text-white font-semibold tracking-[0.35em] uppercase px-4 py-2 rounded-full text-sm sm:text-base shadow-lg">NTECH</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-red-600 font-medium transition">หน้าแรก</a>
+                        <a href="#services" class="text-gray-700 hover:text-red-600 font-medium transition">บริการ</a>
+                        <a href="#portfolio" class="text-gray-700 hover:text-red-600 font-medium transition">ผลงาน</a>
+                        <a href="#team" class="text-gray-700 hover:text-red-600 font-medium transition">ทีมงาน</a>
+                        <a href="#contact" class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition font-medium">ติดต่อเรา</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-red-600">
+                        <i class="fas fa-bars text-2xl"></i>
+                </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">หน้าแรก</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">บริการ</a>
+                <a href="#portfolio" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">ผลงาน</a>
+                <a href="#team" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">ทีมงาน</a>
+                <a href="#contact" class="block px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-center">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-20 sm:pt-24 pb-12 sm:pb-20 bg-gradient-to-br from-red-600 via-red-700 to-red-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+                <div class="flex-1 text-white text-center lg:text-left">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6">พัฒนาเว็บไซต์<br>และเว็บแอพพลิเคชั่น<br>ที่โดดเด่น</h2>
+                    <p class="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-red-100">ทีมผู้เชี่ยวชาญด้านการพัฒนาเว็บไซต์ เว็บแอพพลิเคชั่น WordPress และ SEO พร้อมสร้างสรรค์โซลูชันที่ตอบโจทย์ธุรกิจของคุณ</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="bg-white text-red-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition text-base sm:text-lg">เริ่มต้นโปรเจกต์</a>
+                        <a href="#portfolio" class="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:bg-white hover:text-red-600 transition text-base sm:text-lg">ดูผลงาน</a>
+                    </div>
+                </div>
+                <div class="flex-1 w-full">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team Working" class="rounded-2xl shadow-2xl w-full h-64 sm:h-80 lg:h-96 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2">500+</div>
+                    <div class="text-sm sm:text-base text-gray-600">เว็บไซต์ที่พัฒนาแล้ว</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2">200+</div>
+                    <div class="text-sm sm:text-base text-gray-600">เว็บแอพพลิเคชั่น</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2">98%</div>
+                    <div class="text-sm sm:text-base text-gray-600">ความพึงพอใจของลูกค้า</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2">10+</div>
+                    <div class="text-sm sm:text-base text-gray-600">ปีประสบการณ์</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-12 sm:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">บริการของเรา</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">โซลูชันครบวงจรสำหรับทุกความต้องการของคุณ</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-globe text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Web Development</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">พัฒนาเว็บไซต์ที่ทันสมัย รองรับทุกอุปกรณ์ ด้วยเทคโนโลยีล่าสุดและดีไซน์ที่สวยงาม</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-laptop-code text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Web Application</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">สร้างเว็บแอพพลิเคชั่นที่ทรงพลัง มีฟังก์ชันครบถ้วน และใช้งานง่าย</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fab fa-wordpress text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">WordPress Development</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">พัฒนาเว็บไซต์ WordPress ที่มีประสิทธิภาพ ใช้งานง่าย และรองรับ SEO</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-search text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">SEO Services</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">บริการ SEO ครบวงจร เพิ่มอันดับการค้นหาใน Google และดึงดูดลูกค้าเพิ่มขึ้น</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-palette text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">UI/UX Design</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">ออกแบบประสบการณ์ผู้ใช้ที่ยอดเยี่ยม สร้างความประทับใจและเพิ่มการใช้งาน</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-headset text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Support & Maintenance</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">บริการดูแลและบำรุงรักษาเว็บไซต์ตลอด 24/7 เพื่อความมั่นใจในการใช้งาน</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">เรียนรู้เพิ่มเติม <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">ผลงานของเรา</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">โปรเจกต์ที่เราภูมิใจนำเสนอ</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="E-Commerce Platform" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">E-Commerce Website</h3>
+                                <p class="text-xs sm:text-sm text-red-100">เว็บไซต์ขายของออนไลน์ครบวงจร</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Analytics Dashboard" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Corporate Website</h3>
+                                <p class="text-xs sm:text-sm text-red-100">เว็บไซต์องค์กร WordPress</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" alt="Mobile Banking App" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Web Application</h3>
+                                <p class="text-xs sm:text-sm text-red-100">เว็บแอพพลิเคชั่นสำหรับธุรกิจ</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="CRM System" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">WordPress Blog</h3>
+                                <p class="text-xs sm:text-sm text-red-100">เว็บไซต์บล็อก WordPress SEO</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop" alt="Learning Management" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Portfolio Website</h3>
+                                <p class="text-xs sm:text-sm text-red-100">เว็บไซต์แสดงผลงาน</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" alt="Project Management" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4 sm:p-6">
+                            <div class="text-white">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Landing Page</h3>
+                                <p class="text-xs sm:text-sm text-red-100">หน้า Landing Page สำหรับการตลาด</p>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-12 sm:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">ทีมงานของเรา</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">ผู้เชี่ยวชาญที่พร้อมสร้างสรรค์ผลงานคุณภาพ</p>
+                            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center group hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="Team Member" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full mx-auto mb-4 sm:mb-6 object-cover border-4 border-red-100 group-hover:border-red-600 transition">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">สมชาย ใจดี</h3>
+                    <p class="text-sm sm:text-base text-red-600 font-semibold mb-3 sm:mb-4">Web Developer & Founder</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-linkedin text-lg sm:text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-twitter text-lg sm:text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-github text-lg sm:text-xl"></i></a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center group hover:shadow-xl transition">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop" alt="Team Member" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full mx-auto mb-4 sm:mb-6 object-cover border-4 border-red-100 group-hover:border-red-600 transition">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">สมหญิง รักงาน</h3>
+                    <p class="text-sm sm:text-base text-red-600 font-semibold mb-3 sm:mb-4">WordPress Specialist</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-linkedin text-lg sm:text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-twitter text-lg sm:text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-600 transition"><i class="fab fa-github text-lg sm:text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">ติดต่อเรา</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">พร้อมรับฟังและสร้างสรรค์โปรเจกต์ของคุณ</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                                <div>
+                    <div class="bg-gradient-to-br from-red-600 to-red-700 p-6 sm:p-8 lg:p-10 rounded-2xl text-white mb-6 sm:mb-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">ข้อมูลติดต่อ</h3>
+                        <div class="space-y-4 sm:space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">ที่อยู่</h4>
+                                    <p class="text-sm sm:text-base text-red-100">200/40 ซอยแจ้งวัฒนะ 10 แยก 1-1-6<br>ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพฯ</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">โทรศัพท์</h4>
+                                    <p class="text-sm sm:text-base text-red-100">02-121-7170</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">อีเมล</h4>
+                                    <p class="text-sm sm:text-base text-red-100">info@ntech.co.th<br>contact@ntech.co.th</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-line text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">Line OA</h4>
+                                    <p class="text-sm sm:text-base text-red-100">N Tech @428pgsnu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="#" class="flex-1 bg-red-600 text-white py-3 sm:py-4 rounded-xl hover:bg-red-700 transition text-center font-semibold text-sm sm:text-base">
+                            <i class="fab fa-facebook-f mr-2"></i>Facebook
+                        </a>
+                        <a href="#" class="flex-1 bg-red-600 text-white py-3 sm:py-4 rounded-xl hover:bg-red-700 transition text-center font-semibold text-sm sm:text-base">
+                            <i class="fab fa-line mr-2"></i>Line
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- QR Code Section -->
+                <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%); border-radius: 2rem; padding: 3rem 2rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08); position: relative; overflow: hidden;">
+                    <!-- Decorative Elements -->
+                    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: linear-gradient(135deg, rgba(234, 88, 12, 0.05) 0%, rgba(234, 88, 12, 0.02) 100%); border-radius: 50%; z-index: 0;"></div>
+                    <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: linear-gradient(135deg, rgba(234, 88, 12, 0.03) 0%, rgba(234, 88, 12, 0.01) 100%); border-radius: 50%; z-index: 0;"></div>
+                    
+                    <div style="position: relative; z-index: 1;">
+                        <!-- Title -->
+                        <div style="text-align: center; margin-bottom: 3rem;">
+                            <h3 style="color: #1f2937; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.5px;">
+                                สแกน QR Code เพื่อติดต่อเรา
+                            </h3>
+                            <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #ff0000 0%, #ff0000 100%); margin: 0 auto; border-radius: 2px;"></div>
+                        </div>
+                        
+                        <!-- QR Code Container -->
+                        <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+                            <div style="background: white; padding: 2rem; border-radius: 1.5rem; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 40px rgba(0, 0, 0, 0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 30px rgba(0, 0, 0, 0.12)';">
+                                <!-- Decorative Corner -->
+                                <div style="position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-top: 3px solid #ff0000; border-left: 3px solid #ff0000; border-radius: 1.5rem 0 0 0;"></div>
+                                <div style="position: absolute; top: 0; right: 0; width: 40px; height: 40px; border-top: 3px solid #ff0000; border-right: 3px solid #ff0000; border-radius: 0 1.5rem 0 0;"></div>
+                                <div style="position: absolute; bottom: 0; left: 0; width: 40px; height: 40px; border-bottom: 3px solid #ff0000; border-left: 3px solid #ff0000; border-radius: 0 0 0 1.5rem;"></div>
+                                <div style="position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; border-bottom: 3px solid #ff0000; border-right: 3px solid #ff0000; border-radius: 0 0 1.5rem 0;"></div>
+                                
+                                <div id="qrcode-container-ntech" style="width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 1rem; padding: 1.5rem; position: relative;">
+                                    <img id="qrcode-image-ntech" src="" alt="QR Code" style="max-width: 100%; height: auto; border-radius: 0.75rem; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));">
+                            </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div style="text-align: center;">
+                            <p style="color: #6b7280; font-size: 1rem; line-height: 1.6; margin: 0; max-width: 400px; margin: 0 auto;">
+                                <svg style="width: 20px; height: 20px; color: #ff0000; vertical-align: middle; margin-right: 0.5rem;" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                สแกนเพื่อเพิ่มเพื่อน Line หรือเยี่ยมชมเว็บไซต์ของเรา
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form - Commented out temporarily -->
+                <!--
+                <div>
+                    <form id="contactForm" class="space-y-4 sm:space-y-6">
+                        <div id="formMessage" style="display: none; padding: 1rem; margin-bottom: 1rem; border-radius: 0.75rem; text-align: center; font-size: 0.875rem;"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">ชื่อ</label>
+                                <input type="text" name="firstName" id="firstName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="ชื่อของคุณ" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">นามสกุล</label>
+                                <input type="text" name="lastName" id="lastName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="นามสกุลของคุณ" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">อีเมล</label>
+                            <input type="email" name="email" id="email" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="your@email.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">เบอร์โทรศัพท์</label>
+                            <input type="tel" name="phone" id="phone" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="089-123-4567" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">รายละเอียดโปรเจกต์</label>
+                            <textarea rows="4" name="message" id="message" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="บอกเราเกี่ยวกับโปรเจกต์ของคุณ" required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-red-600 text-white py-3 sm:py-4 rounded-xl hover:bg-red-700 transition font-semibold text-base sm:text-lg">
+                            ส่งข้อความ <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <div>
+                    <span class="text-white font-semibold tracking-[0.4em] uppercase text-base sm:text-lg mb-3 sm:mb-4 inline-block">NTECH</span>
+                    <p class="text-sm sm:text-base text-gray-400">บริษัทรับพัฒนาเว็บไซต์และเว็บแอพพลิเคชั่นชั้นนำ พร้อมบริการ WordPress และ SEO ที่ตอบโจทย์ธุรกิจของคุณ</p>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">บริการ</h4>
+                    <ul class="space-y-2 text-sm sm:text-base text-gray-400">
+                        <li><a href="#" class="hover:text-red-600 transition">Web Development</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Web Application</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">WordPress Development</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">SEO Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">บริษัท</h4>
+                    <ul class="space-y-2 text-sm sm:text-base text-gray-400">
+                        <li><a href="#" class="hover:text-red-600 transition">เกี่ยวกับเรา</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">ทีมงาน</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">ร่วมงานกับเรา</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">ข่าวสาร</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">ติดตามเรา</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 text-center text-xs sm:text-sm text-gray-400">
+                <p>&copy; 2024 NTECH. All rights reserved. | <a href="#" class="hover:text-red-600 transition">นโยบายความเป็นส่วนตัว</a> | <a href="#" class="hover:text-red-600 transition">เงื่อนไขการใช้งาน</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+    <script src="../cookie-consent.js"></script>
+    <script src="../contact-form.js"></script>
+    <script>
+        // Generate QR Code using QR Server API
+        (function() {
+            const qrCodeImage = document.getElementById('qrcode-image-ntech');
+            if (qrCodeImage) {
+                // เปลี่ยน URL นี้เป็น Line ID, Facebook URL, หรือเว็บไซต์ของคุณ
+                const qrCodeUrl = 'https://line.me/ti/p/~your-line-id'; // หรือ URL อื่นๆ
+                const qrCodeSize = '250x250';
+                const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${qrCodeSize}&data=${encodeURIComponent(qrCodeUrl)}`;
+                
+                qrCodeImage.src = qrCodeApiUrl;
+                qrCodeImage.onerror = function() {
+                    // Fallback ถ้า API ไม่ทำงาน
+                    qrCodeImage.src = `https://chart.googleapis.com/chart?chs=${qrCodeSize}&cht=qr&chl=${encodeURIComponent(qrCodeUrl)}`;
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" style="height: auto; min-height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTECH Energy OS - Solar Energy Storage System Management Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../cookie-consent.css">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+        
+        /* Text shadow for portfolio titles and descriptions - Maximum visibility */
+        #portfolio h3 {
+            text-shadow: 
+                4px 4px 8px rgba(0, 0, 0, 1),
+                -2px -2px 4px rgba(0, 0, 0, 0.8),
+                2px 2px 0px rgba(0, 0, 0, 0.9),
+                0 0 12px rgba(0, 0, 0, 0.9),
+                0 0 20px rgba(0, 0, 0, 0.7);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #ffffff !important;
+        }
+        
+        #portfolio p {
+            text-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 1),
+                -1px -1px 3px rgba(0, 0, 0, 0.8),
+                1px 1px 0px rgba(0, 0, 0, 0.9),
+                0 0 10px rgba(0, 0, 0, 0.8),
+                0 0 15px rgba(0, 0, 0, 0.6);
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+        
+        /* Text color for portfolio items - white for maximum contrast */
+        #portfolio .text-red-600 {
+            color: #ffffff !important;
+        }
+        
+        #portfolio .text-red-700 {
+            color: #ffffff !important;
+        }
+        
+        /* When hover - keep white text with dark shadow */
+        #portfolio .group:hover h3 {
+            text-shadow: 
+                4px 4px 8px rgba(0, 0, 0, 1),
+                -2px -2px 4px rgba(0, 0, 0, 0.8),
+                0 0 12px rgba(0, 0, 0, 0.9),
+                0 0 20px rgba(0, 0, 0, 0.7);
+            color: #ffffff !important;
+        }
+        
+        #portfolio .group:hover p {
+            text-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 1),
+                -1px -1px 3px rgba(0, 0, 0, 0.8),
+                0 0 10px rgba(0, 0, 0, 0.8),
+                0 0 15px rgba(0, 0, 0, 0.6);
+            color: #ffffff !important;
+        }
+        
+        /* Portfolio Filter Styles */
+        .portfolio-item {
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .portfolio-item.hidden {
+            display: none;
+        }
+        
+        .portfolio-item.filtering {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .filter-btn.active {
+            background-color: #dc2626 !important;
+            color: white !important;
+        }
+        
+        /* Portfolio Modal Styles */
+        .portfolio-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .portfolio-modal.active {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .portfolio-modal-content {
+            background-color: #ffffff;
+            margin: auto;
+            border-radius: 1.5rem;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+        
+        .portfolio-modal-header {
+            position: relative;
+            padding: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .portfolio-modal-close {
+            color: #6b7280;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+        }
+        
+        .portfolio-modal-close:hover,
+        .portfolio-modal-close:focus {
+            color: #dc2626;
+            background-color: #fef2f2;
+        }
+        
+        .portfolio-modal-body {
+            padding: 2rem;
+        }
+        
+        .portfolio-modal-image-container {
+            position: relative;
+            width: 100%;
+            min-height: 300px;
+            margin-bottom: 1.5rem;
+            border-radius: 1rem;
+            overflow: visible;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        
+        .portfolio-modal-image-container > div {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .portfolio-modal-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s ease;
+        }
+        
+        .portfolio-modal-image.hidden {
+            display: none;
+        }
+        
+        .portfolio-modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #dc2626;
+            transition: all 0.3s ease;
+            z-index: 1000 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            pointer-events: auto !important;
+        }
+        
+        .portfolio-modal-nav:hover {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+        }
+        
+        .portfolio-modal-nav:active {
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .portfolio-modal-nav.prev {
+            left: 1rem;
+        }
+        
+        .portfolio-modal-nav.next {
+            right: 1rem;
+        }
+        
+        .portfolio-modal-nav.hidden {
+            display: none !important;
+        }
+        
+        .portfolio-modal-image-counter {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            z-index: 1000 !important;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+        }
+        
+        .portfolio-modal-image-counter.hidden {
+            display: none !important;
+        }
+        
+        .portfolio-modal-thumbnails {
+            display: flex !important;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding: 0.75rem;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .portfolio-modal-thumbnails.hidden {
+            display: none !important;
+        }
+        
+        .portfolio-modal-thumbnail {
+            flex-shrink: 0;
+            width: 90px;
+            height: 90px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+            background: #f3f4f6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-modal-thumbnail:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+        
+        .portfolio-modal-thumbnail.active {
+            border-color: #dc2626;
+            opacity: 1;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+        }
+        
+        .portfolio-modal-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .portfolio-modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .portfolio-modal-description {
+            font-size: 1.125rem;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .portfolio-modal-category {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #fee2e2;
+            color: #dc2626;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-modal.active {
+                padding: 1rem;
+            }
+            
+            .portfolio-modal-content {
+                max-height: 95vh;
+            }
+            
+            .portfolio-modal-header {
+                padding: 1.5rem;
+            }
+            
+            .portfolio-modal-body {
+                padding: 1.5rem;
+            }
+            
+            .portfolio-modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .portfolio-modal-description {
+                font-size: 1rem;
+            }
+            
+            /* Smaller navigation buttons on mobile */
+            .portfolio-modal-nav {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.5rem;
+                border-width: 1.5px;
+            }
+            
+            .portfolio-modal-nav.prev {
+                left: 0.5rem;
+            }
+            
+            .portfolio-modal-nav.next {
+                right: 0.5rem;
+            }
+            
+            .portfolio-modal-nav:hover {
+                transform: translateY(-50%) scale(1.1);
+            }
+            
+            .portfolio-modal-image-counter {
+                bottom: 0.5rem;
+                right: 0.5rem;
+                padding: 0.375rem 0.75rem;
+                font-size: 0.75rem;
+            }
+            
+            .portfolio-modal-thumbnail {
+                width: 70px;
+                height: 70px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            /* Even smaller on very small screens */
+            .portfolio-modal-nav {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1.25rem;
+                border-width: 1px;
+            }
+            
+            .portfolio-modal-nav.prev {
+                left: 0.25rem;
+            }
+            
+            .portfolio-modal-nav.next {
+                right: 0.25rem;
+            }
+            
+            .portfolio-modal-image-counter {
+                bottom: 0.25rem;
+                right: 0.25rem;
+                padding: 0.25rem 0.5rem;
+                font-size: 0.6875rem;
+            }
+            
+            .portfolio-modal-thumbnail {
+                width: 60px;
+                height: 60px;
+            }
+        }
+        
+        /* Make sure portfolio items are clickable - overlay should not block clicks */
+        .portfolio-item .absolute {
+            pointer-events: none;
+        }
+        
+        .portfolio-item {
+            pointer-events: auto !important;
+        }
+    </style>
+    <meta name="description" content="NTECH Energy OS builds mission-critical cloud apps and dashboards for solar energy storage systems across Southeast Asia.">
+    <link rel="canonical" href="https://localhost:81/Neo/ntech/en/index.html">
+    <link rel="alternate" href="https://localhost:81/Neo/ntech/th/index.html" hreflang="th">
+    <link rel="alternate" href="https://localhost:81/Neo/ntech/en/index.html" hreflang="en">
+    <link rel="alternate" href="https://localhost:81/Neo/ntech/en/index.html" hreflang="x-default">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://localhost:81/Neo/ntech/en/index.html">
+    <meta property="og:title" content="NTECH Energy OS - Solar Energy Storage System Management Software">
+    <meta property="og:description" content="NTECH Energy OS builds mission-critical cloud apps and dashboards for solar energy storage systems across Southeast Asia.">
+    <meta property="og:image" content="https://localhost:81/Neo/ntech/assets/images/NTechLogoweb.png">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="th_TH">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://localhost:81/Neo/ntech/en/index.html">
+    <meta name="twitter:title" content="NTECH Energy OS - Solar Energy Storage System Management Software">
+    <meta name="twitter:description" content="NTECH Energy OS builds mission-critical cloud apps and dashboards for solar energy storage systems">
+    <meta name="twitter:image" content="https://localhost:81/Neo/ntech/assets/images/NTechLogoweb.png">
+    
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NTECH Studio",
+        "url": "https://localhost:81/Neo/ntech/en/",
+        "logo": "https://localhost:81/Neo/ntech/assets/images/NTechLogoweb.png",
+        "description": "NTECH Energy OS builds mission-critical cloud apps and dashboards for solar energy storage systems across Southeast Asia.",
+        "keywords": "energy management software, cloud software development, solar energy analytics, mission-critical apps, digital software studio, Southeast Asia",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "TH"
+        },
+        "sameAs": []
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NTECH Energy OS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Cloud",
+        "description": "Energy management software and cloud platform for solar energy storage systems management",
+        "keywords": "energy management software, cloud software, solar energy analytics, energy storage management",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+</head>
+<body style="height: auto; min-height: 100%;" class="bg-gray-50">
+    <h1 class="sr-only">Energy Management Software by NTECH Studio</h1>
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900">NTECH</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-red-600 font-medium transition">Home</a>
+                        <a href="#services" class="text-gray-700 hover:text-red-600 font-medium transition">Services</a>
+                        <a href="#portfolio" class="text-gray-700 hover:text-red-600 font-medium transition">Portfolio</a>
+                        <a href="#team" class="text-gray-700 hover:text-red-600 font-medium transition">Team</a>
+                        <a href="#contact" class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition font-medium">Contact Us</a>
+                        <div class="flex items-center gap-2 ml-4 pl-4 border-l border-gray-300">
+                            <a href="../th/index.html" class="text-gray-600 hover:text-red-600 font-medium text-sm px-2 py-1 rounded transition">TH</a>
+                            <span class="text-gray-400">|</span>
+                            <a href="/index.html" class="text-red-600 font-semibold text-sm px-2 py-1 rounded">EN</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-red-600">
+                        <i class="fas fa-bars text-2xl"></i>
+                </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">Home</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">Services</a>
+                <a href="#portfolio" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">Portfolio</a>
+                <a href="#team" class="block px-3 py-2 text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-lg font-medium">Team</a>
+                <a href="#contact" class="block px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-center">Contact Us</a>
+                <div class="flex items-center justify-center gap-2 px-3 py-2 border-t border-gray-200 mt-2 pt-2">
+                    <a href="../th/index.html" class="text-gray-600 hover:text-red-600 font-medium text-sm px-2 py-1 rounded transition">TH</a>
+                    <span class="text-gray-400">|</span>
+                    <a href="/index.html" class="text-red-600 font-semibold text-sm px-2 py-1 rounded">EN</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-20 sm:pt-24 pb-12 sm:pb-20 bg-gradient-to-br from-red-600 via-red-700 to-red-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+                <div class="flex-1 text-white text-center lg:text-left">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6">Develop Software<br>That Meets Your Business Needs</h2>
+                    <p class="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-red-100">A Digital Studio team specializing in Mobile, Web, Cloud, and DevOps, ready to design user experiences and system architecture tailored to your organization</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="bg-white text-red-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition text-base sm:text-lg">Start Project</a>
+                        <a href="#portfolio" class="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:bg-white hover:text-red-600 transition text-base sm:text-lg">View Portfolio</a>
+                    </div>
+                </div>
+                <div class="flex-1 w-full">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team Working" class="rounded-2xl shadow-2xl w-full h-64 sm:h-80 lg:h-96 object-cover" fetchpriority="high" width="800" height="600" loading="eager">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 sm:py-16 bg-gradient-to-b from-white to-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                <div class="text-center bg-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 bg-red-50 rounded-full flex items-center justify-center group-hover:bg-red-100 transition">
+                        <i class="fas fa-bolt text-2xl sm:text-3xl text-red-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2 bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">3.2 GWh</div>
+                    <div class="text-sm sm:text-base text-gray-600 font-medium">Energy Managed Daily</div>
+                </div>
+                <div class="text-center bg-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 bg-red-50 rounded-full flex items-center justify-center group-hover:bg-red-100 transition">
+                        <i class="fas fa-battery-full text-2xl sm:text-3xl text-red-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2 bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">120+</div>
+                    <div class="text-sm sm:text-base text-gray-600 font-medium">Battery Sites & Microgrids</div>
+                </div>
+                <div class="text-center bg-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 bg-red-50 rounded-full flex items-center justify-center group-hover:bg-red-100 transition">
+                        <i class="fas fa-laptop-code text-2xl sm:text-3xl text-red-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2 bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">200+</div>
+                    <div class="text-sm sm:text-base text-gray-600 font-medium">Web Applications</div>
+                </div>
+                <div class="text-center bg-white rounded-2xl p-6 sm:p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 bg-red-50 rounded-full flex items-center justify-center group-hover:bg-red-100 transition">
+                        <i class="fas fa-award text-2xl sm:text-3xl text-red-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600 mb-2 bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent">10+</div>
+                    <div class="text-sm sm:text-base text-gray-600 font-medium">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-12 sm:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">Our Services</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">Comprehensive solutions for all your needs</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-mobile-alt text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Mobile App Development</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Develop mobile applications for iOS and Android that are user-friendly and highly efficient</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-globe text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Cloud Solutions</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Secure, stable, and scalable cloud solutions tailored to your needs</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-database text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Database Management</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Design and manage efficient, secure databases that support growth</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-shield-alt text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Security Solutions</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Robust security systems to protect your data and infrastructure</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-headset text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Support & Maintenance</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">24/7 system support and maintenance services for peace of mind</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-laptop-code text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Web Application</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Develop modern websites and web applications with full functionality, supporting all devices</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fab fa-wordpress text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">WordPress Development</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Develop efficient WordPress websites that are easy to use and SEO-friendly</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-palette text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">UI/UX Design</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Design excellent user experiences that create impressions and increase usage</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-xl transition group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-red-100 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition">
+                        <i class="fas fa-chart-line text-2xl sm:text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Data Analytics & BI</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6">Transform raw data into business strategies. Data cleansing and analysis services, with Dashboard creation to help you make accurate and fast decisions</p>
+                    <a href="#contact" class="text-red-600 font-semibold hover:text-red-700 inline-flex items-center text-sm sm:text-base">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">Our Portfolio</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">Projects we're proud to showcase</p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-12">
+                <button class="filter-btn active px-6 py-2 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition duration-300 bg-red-600 text-white hover:bg-red-700 shadow-md" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn px-6 py-2 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="webapp">
+                    Web Applications
+                </button>
+                <button class="filter-btn px-6 py-2 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="website">
+                    Websites
+                </button>
+                <button class="filter-btn px-6 py-2 sm:px-8 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition duration-300 bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="app">
+                    Applications
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="portfolio-grid">
+                
+                <div class="group cursor-pointer portfolio-item" data-category="app" data-title="FRESHX" data-description="Raw material ordering app connected to fresh markets (ThaifreshX) - A marketplace platform that gathers all types of fresh ingredients to serve restaurants and eateries. Features include ingredient ordering system, restaurant branch management system, kitchen management system (add kitchens, separate orders by kitchen), various reporting systems, order directly from markets and suppliers, no need to travel to markets, view reports by branch and kitchen historically, assign rights for each kitchen staff to order food, set daily budget for raw material orders, and order in advance for several weeks" data-images='["../assets/images/Fresh.png", "../assets/images/NtechFreshx.webp", "../assets/images/NtechFreshxtwo.webp", "../assets/images/Ntechfreshxthree.webp", "../assets/images/NtechFreshxmap.webp", "../assets/images/NtechFreshxhitory.webp", "../assets/images/NtecnFreshxapp.webp", "../assets/images/NtechappoderFreshX1.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/Fresh.png" alt="FRESHX" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">FRESHX</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Restaurant and hotel management system using APP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="app" data-title="Application" data-description="Order QR Application - Restaurant menu system that can replace POS machines. Features include restaurant menu system, food ordering system, table reservation system, advance order pick-up system, delivery system, backend management system, membership card system for each restaurant, restaurant review system for each restaurant, food recommendation system, restaurant directory system based on map and customer characteristics, customer payment collection system, microfinance lending system, and online raw material ordering system integration" data-images='["../assets/images/NTechapp.png", "../assets/images/NTechOrderQRone.webp", "../assets/images/NTechOrderqrdetail.webp", "../assets/images/NTechOrderqrdetails.webp", "../assets/images/NTechorderQRcode.webp", "../assets/images/Ntechorderqr.webp", "../assets/images/NtechOrderCategory.webp", "../assets/images/NtechappFreshxorder.webp", "../assets/images/NtechaccountOrder.webp", "../assets/images/orderaccountbusiness.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-gray-100">
+                        <img src="../assets/images/NTechapp.png" alt="APP" class="w-full h-56 sm:h-64 object-contain p-2 group-hover:scale-150 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Application</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Order QR Application</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="website" data-title="LINE Front-end Framework" data-description="Modern store management system for AusWellLife / PT Max Card / PhillipsLife using LINE Front-end Framework, featuring Member Management, Product Management, Rewards Management, Rebate Management, Stock Management, Payment gateway, Dashboard and Report, LINE Notification, Compatible with MLM Business System, and LINE OA Platform Supported" data-images='["../assets/images/NtechLine.png", "../assets/images/NtechLineFrontend.webp", "../assets/images/Ntechlineappframwork.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/NtechLine.png" alt="LINE Front-end Framework " class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">LINE Front-end Framework </h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Store management system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="website" data-title="Advertising Marketplace Platform" data-description="Comprehensive advertising marketplace platform featuring Seller Management System, Buyer Management System, Admin Management System, Elastic Search, Map Location Preview, Booking and Payment, Accounting management, Dashboard and Report, Responsive for mobile and tablet, and Big Data management and Analysis" data-images='["../assets/images/NtechMarketplace.png", "../assets/images/NtechAdezypc.webp", "../assets/images/Adezymobile.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/NtechMarketplace.png" alt="Advertising Marketplace Platform" class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Advertising Marketplace Platform</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Advertising marketplace platform</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="website" data-title="E-Commerce" data-description="Comprehensive E-Commerce website for online sales featuring Marketing Content, Member Management, Product Management, Shopping Cart and Payment, Dashboard and Report, Chatbot, SEO Optimization and Compatibility, and Responsive for mobile and tablet" data-images='["../assets/images/Ntechwebsiteecommerce.png", "../assets/images/Ntechecommercenew.webp", "../assets/images/Ntechecommerceapp.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/Ntechwebsiteecommerce.png" alt="E-Commerce" class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">E-Commerce</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">E-Commerce website for online sales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="webapp" data-title="Online Exam Management System" data-description="Online exam management system for educational assessment. Developed from the requirements of the Dental Council. Features high-security encryption technology preventing exam leaks, high system stability supporting more than 10,000 concurrent examinees, and immediate result evaluation. Currently used for dental professional license examinations, will be used for veterinary professional license examinations, and examinations of the Faculty of Dentistry, Chiang Mai University" data-images='["../assets/images/NTechExam management .png"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/NTechExam management .png" alt="Landing Page" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Online Exam Management System</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Online exam management system for educational assessment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="group cursor-pointer portfolio-item" data-category="webapp" data-title="Spa Booking System" data-description="Modern online spa and massage booking system that helps customers book spa and massage services conveniently and quickly. Through a comprehensive booking management system, with promotion management, leave management, and a complete Admin system." data-images='["../assets/images/dashboardluxthai.webp", "../assets/images/luxthaipromotion.webp", "../assets/images/luxthaiaddpromotion.webp", "../assets/images/editpromotionluxthai.webp", "../assets/images/adminluxleave.webp", "../assets/images/loginAdminlux.webp", "../assets/images/LuxBookingManagementSystemsnew.png"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <picture>
+                            <source srcset="../assets/images/dashboardluxthai.webp" type="image/webp">
+                            <img src="../assets/images/LuxBookingManagementSystemsnew.png" alt="Spa Booking System" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="480" height="535">
+                        </picture>
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Spa Booking System</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Online spa and massage booking system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="website" data-title="luxthaimassage" data-description="luxthaimassage website for comprehensive Thai massage services. Displays service information, store atmosphere, and contact information, with convenient online booking system." data-images='["../assets/images/Luxthaihome.webp", "../assets/images/Luxthaimassage.webp", "../assets/images/Luxthaimassagecleancalm.webp", "../assets/images/Luxthaimassagespecial.webp", "../assets/images/Luxthaiservices.webp", "../assets/images/Luxthai.webp", "../assets/images/loginbooking.webp", "../assets/images/logingoogle.webp", "../assets/images/Myboobking.webp", "../assets/images/luxthaiservice.webp", "../assets/images/selectluxthai.webp", "../assets/images/selectbooking.webp", "../assets/images/luxthaibookingconfirm.webp", "../assets/images/luxthaicheckout.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <picture>
+                            <source srcset="../assets/images/Luxthaihome.webp" type="image/webp">
+                            <img src="../assets/images/luxthai.jpg" alt="luxthaimassage" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        </picture>
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">luxthaimassage</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">luxthaimassage website</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="webapp">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/CRM.png" alt="CRM System" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">CRM System</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">CRMS (Crack Repair Management System)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="webapp" data-title="Ntechscanner" data-description="Comprehensive warehouse management system covering receiving, storage, picking, shipping, counting, and reporting. Features QR/Barcode scanning and image upload. Ideal for small to medium-sized warehouses." data-images='["../assets/images/Ntechstockdashboard.webp", "../assets/images/login.webp", "../assets/images/Ntchaddstocktwo.webp", "../assets/images/Ntechaddstock.webp", "../assets/images/NtechDelivery.webp", "../assets/images/NtechItemSearch.webp", "../assets/images/NtechPO.webp", "../assets/images/NtechReturnManagement.webp", "../assets/images/Ntechstock.webp", "../assets/images/NtechStockcount.webp", "../assets/images/Ntechstockdashboardtwo.webp", "../assets/images/NtechstockStore.webp", "../assets/images/Ntechstockshow.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg bg-gray-100">
+                        <img src="../assets/images/Ntechstockdashboard.webp" alt="Ntechscanner" class="w-full h-56 sm:h-64 object-contain p-2 group-hover:scale-150 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Ntechscanner</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Comprehensive warehouse management system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="webapp" data-title="NTechStock" data-description="Comprehensive inventory management system that helps inventory management to be more efficient. Track inventory in real-time." data-images='["../assets/images/stocktwo.jpg", "../assets/images/NtecnProductstocknew2025.webp", "../assets/images/addproductstock.webp", "../assets/images/NtecnProductstock2025.webp", "../assets/images/NtechEditProduct.webp", "../assets/images/Ntechdeleteproduct.webp", "../assets/images/Ntechdashboard.webp"]'>
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <img src="../assets/images/stocktwo.jpg" alt="NTechStock" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">NTechStock</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Inventory management system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group cursor-pointer portfolio-item" data-category="webapp" data-title="Digital Spec. Card" data-description="Program to display specifications on device demo screens for Mobile Operator stores (AIS, DTAC, TRUE) and IT Distributors (Jaymart, JIB, Com7, Banana IT, Apple Store). Key features: Update specifications and prices from central system, reduce paper usage and errors from offline data transmission, quickly change promotions, instantly compare device specifications across models, and collect customer interest data." data-image="../assets/images/systemsNtech.webp">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <picture>
+                            <source srcset="../assets/images/systemsNtech.webp" type="image/webp">
+                            <img src="../assets/images/systemsNtech.webp" alt="Digital Spec. Card" class="w-full h-56 sm:h-64 object-cover group-hover:scale-110 transition duration-500" loading="lazy" width="600" height="400">
+                        </picture>
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-900 via-red-900/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div class="absolute inset-0 flex items-end p-4 sm:p-6 pointer-events-none">
+                            <div class="text-red-600 group-hover:text-white transition duration-300">
+                                <h3 class="text-lg sm:text-xl font-bold mb-2">Digital Spec. Card</h3>
+                                <p class="text-xs sm:text-sm text-red-700 group-hover:text-red-100 transition duration-300">Program to display specifications on demo screens</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-12 sm:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">Our Team</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">Experts ready to create quality work</p>
+                            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-white to-red-50 p-8 sm:p-12 rounded-3xl shadow-xl border border-red-100 hover:shadow-2xl transition duration-300">
+                    <div class="text-center">
+                        <div class="flex justify-center items-center space-x-6 sm:space-x-8 mb-6 sm:mb-8">
+                            <div class="bg-red-100 p-4 sm:p-6 rounded-full group hover:bg-red-600 transition duration-300">
+                                <i class="fas fa-users text-3xl sm:text-4xl text-red-600 group-hover:text-white transition"></i>
+                            </div>
+                            <div class="bg-red-100 p-4 sm:p-6 rounded-full group hover:bg-red-600 transition duration-300">
+                                <i class="fas fa-handshake text-3xl sm:text-4xl text-red-600 group-hover:text-white transition"></i>
+                            </div>
+                            <div class="bg-red-100 p-4 sm:p-6 rounded-full group hover:bg-red-600 transition duration-300">
+                                <i class="fas fa-award text-3xl sm:text-4xl text-red-600 group-hover:text-white transition"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">Quality Team with Experience</h3>
+                        <div class="flex items-center justify-center mb-4 sm:mb-6">
+                            <span class="text-3xl sm:text-4xl lg:text-5xl font-bold text-red-600">10+</span>
+                            <span class="text-lg sm:text-xl lg:text-2xl font-semibold text-gray-700 ml-2">Years</span>
+                        </div>
+                        <p class="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto">
+                            We have a professional team with over 10 years of experience, ready to serve with expertise and dedication to creating high-quality work for all our clients.
+                        </p>
+                        <div class="flex justify-center items-center space-x-6 sm:space-x-8 mt-6 sm:mt-8">
+                            <div class="text-center">
+                                <i class="fas fa-code text-2xl sm:text-3xl text-red-600 mb-2"></i>
+                                <p class="text-sm sm:text-base text-gray-600">Web Development</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-mobile-alt text-2xl sm:text-3xl text-red-600 mb-2"></i>
+                                <p class="text-sm sm:text-base text-gray-600">Applications</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-paint-brush text-2xl sm:text-3xl text-red-600 mb-2"></i>
+                                <p class="text-sm sm:text-base text-gray-600">UI/UX Design</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-cog text-2xl sm:text-3xl text-red-600 mb-2"></i>
+                                <p class="text-sm sm:text-base text-gray-600">Maintenance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">Contact Us</h2>
+                <p class="text-base sm:text-lg lg:text-xl text-gray-600">Ready to listen and create your project</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                                <div>
+                    <div class="bg-gradient-to-br from-red-600 to-red-700 p-6 sm:p-8 lg:p-10 rounded-2xl text-white mb-6 sm:mb-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Contact Information</h3>
+                        <div class="space-y-4 sm:space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">Address</h4>
+                                    <p class="text-sm sm:text-base text-red-100">200/40 Soi Chaengwattana 10 Yaek 1-1-6<br>Chaengwattana Road, Thung Song Hong, Lak Si, Bangkok</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">Phone</h4>
+                                    <p class="text-sm sm:text-base text-red-100">02-121-7170</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fab fa-line text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">Line OA</h4>
+                                    <p class="text-sm sm:text-base text-red-100">@428pgsnu</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-xl sm:text-2xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1 text-base sm:text-lg">Business Hours</h4>
+                                    <p class="text-sm sm:text-base text-red-100">Monday - Saturday: 8:00 - 18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                  
+                </div>
+                
+                <!-- QR Code Section -->
+                <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%); border-radius: 2rem; padding: 3rem 2rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08); position: relative; overflow: hidden;">
+                    <!-- Decorative Elements -->
+                    <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: linear-gradient(135deg, rgba(234, 88, 12, 0.05) 0%, rgba(234, 88, 12, 0.02) 100%); border-radius: 50%; z-index: 0;"></div>
+                    <div style="position: absolute; bottom: -30px; left: -30px; width: 150px; height: 150px; background: linear-gradient(135deg, rgba(234, 88, 12, 0.03) 0%, rgba(234, 88, 12, 0.01) 100%); border-radius: 50%; z-index: 0;"></div>
+                    
+                    <div style="position: relative; z-index: 1;">
+                        <!-- Title -->
+                        <div style="text-align: center; margin-bottom: 3rem;">
+                            <h3 style="color: #1f2937; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.5px;">
+                                Scan QR Code to Contact Us
+                            </h3>
+                            <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #ff0000 0%, #ff0000 100%); margin: 0 auto; border-radius: 2px;"></div>
+                        </div>
+                        
+                        <!-- QR Code Container -->
+                        <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
+                            <div style="background: white; padding: 2rem; border-radius: 1.5rem; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12); position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 40px rgba(0, 0, 0, 0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 30px rgba(0, 0, 0, 0.12)';">
+                                <!-- Decorative Corner -->
+                                <div style="position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-top: 3px solid #ff0000; border-left: 3px solid #ff0000; border-radius: 1.5rem 0 0 0;"></div>
+                                <div style="position: absolute; top: 0; right: 0; width: 40px; height: 40px; border-top: 3px solid #ff0000; border-right: 3px solid #ff0000; border-radius: 0 1.5rem 0 0;"></div>
+                                <div style="position: absolute; bottom: 0; left: 0; width: 40px; height: 40px; border-bottom: 3px solid #ff0000; border-left: 3px solid #ff0000; border-radius: 0 0 0 1.5rem;"></div>
+                                <div style="position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; border-bottom: 3px solid #ff0000; border-right: 3px solid #ff0000; border-radius: 0 0 1.5rem 0;"></div>
+                                
+                                <div id="qrcode-container-ntech" style="width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 1rem; padding: 1.5rem; position: relative;">
+                                    <img id="qrcode-image-ntech" src="../assets/images/NTechQrcode.jpg" alt="QR Code" style="max-width: 100%; height: auto; border-radius: 0.75rem; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div style="text-align: center;">
+                            <p style="color: #6b7280; font-size: 1rem; line-height: 1.6; margin: 0; max-width: 400px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <svg style="width: 20px; height: 20px; color: #ff0000; flex-shrink: 0;" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                <span>Scan to add Line friend or visit our website</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form - Commented out temporarily -->
+                <!--
+                <div>
+                    <form id="contactForm" class="space-y-4 sm:space-y-6">
+                        <div id="formMessage" style="display: none; padding: 1rem; margin-bottom: 1rem; border-radius: 0.75rem; text-align: center; font-size: 0.875rem;"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">First Name</label>
+                                <input type="text" name="firstName" id="firstName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="Your first name" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">Last Name</label>
+                                <input type="text" name="lastName" id="lastName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" name="email" id="email" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="your@email.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="089-123-4567" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm sm:text-base font-semibold text-gray-700 mb-2">Project Details</label>
+                            <textarea rows="4" name="message" id="message" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-red-600 focus:outline-none transition text-sm sm:text-base" placeholder="Tell us about your project" required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-red-600 text-white py-3 sm:py-4 rounded-xl hover:bg-red-700 transition font-semibold text-base sm:text-lg">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <div>
+                    <span class="text-white font-semibold tracking-[0.4em] uppercase text-base sm:text-lg mb-3 sm:mb-4 inline-block">NTECH</span>
+                    <p class="text-sm sm:text-base text-gray-400">Leading software development company ready to create solutions that meet your business needs</p>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm sm:text-base text-gray-400">
+                        <li><a href="#" class="hover:text-red-600 transition">Mobile Development</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Web Application</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Cloud Solutions</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Database Management</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Web Application</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">WordPress Development</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm sm:text-base text-gray-400">
+                        <li><a href="#" class="hover:text-red-600 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Team</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">Join Us</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition">News</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 text-center text-xs sm:text-sm text-gray-400">
+                <p>&copy; 2024 NTECH. All rights reserved. | <a href="#" class="hover:text-red-600 transition">Privacy Policy</a> | <a href="#" class="hover:text-red-600 transition">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+    <script src="../cookie-consent.js"></script>
+    <script src="../contact-form.js"></script>
+    <script>
+        // QR Code image is loaded directly from assets
+        
+        // Portfolio Filter Functionality
+        (function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const portfolioGrid = document.getElementById('portfolio-grid');
+            
+            if (!filterButtons.length || !portfolioItems.length) {
+                return;
+            }
+            
+            function filterPortfolio(category) {
+                // Update active button
+                filterButtons.forEach(btn => {
+                    if (btn.getAttribute('data-filter') === category) {
+                        btn.classList.add('active');
+                        btn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                        btn.classList.add('bg-red-600', 'text-white', 'hover:bg-red-700', 'shadow-md');
+                    } else {
+                        btn.classList.remove('active');
+                        btn.classList.remove('bg-red-600', 'text-white', 'hover:bg-red-700', 'shadow-md');
+                        btn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                    }
+                });
+                
+                // Filter items with animation
+                portfolioItems.forEach((item, index) => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const shouldShow = category === 'all' || itemCategory === category;
+                    
+                    if (shouldShow) {
+                        // Show item with animation
+                        setTimeout(() => {
+                            item.classList.remove('hidden', 'filtering');
+                            item.style.display = '';
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            
+                            // Trigger reflow
+                            void item.offsetWidth;
+                            
+                            // Animate in
+                            setTimeout(() => {
+                                item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 10);
+                        }, index * 50);
+                    } else {
+                        // Hide item with animation
+                        item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        
+                        setTimeout(() => {
+                            item.classList.add('hidden');
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+            
+            // Add click event listeners to filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    filterPortfolio(filter);
+                });
+            });
+            
+            // Initialize - show all items
+            portfolioItems.forEach((item, index) => {
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+            });
+        })();
+        
+        // Portfolio Modal Functionality with Image Gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const modal = document.getElementById('portfolioModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalImageContainer = document.getElementById('modalImageContainer');
+            const modalCategory = document.getElementById('modalCategory');
+            const closeModal = document.getElementById('closeModal');
+            const modalPrevBtn = document.getElementById('modalPrevBtn');
+            const modalNextBtn = document.getElementById('modalNextBtn');
+            const modalImageCounter = document.getElementById('modalImageCounter');
+            const modalThumbnails = document.getElementById('modalThumbnails');
+            
+            let currentImages = [];
+            let currentImageIndex = 0;
+            
+            if (!modal) {
+                console.error('Modal not found');
+                return;
+            }
+            
+            if (!portfolioItems.length) {
+                console.error('Portfolio items not found');
+                return;
+            }
+            
+            console.log('Portfolio modal initialized with', portfolioItems.length, 'items');
+            
+            // Parse images from data attribute (supports comma-separated or single image)
+            function parseImages(item) {
+                const imagesAttr = item.getAttribute('data-images');
+                const imageAttr = item.getAttribute('data-image');
+                const fallbackImage = item.querySelector('img')?.src || '';
+                
+                if (imagesAttr) {
+                    // Try to parse as JSON array first
+                    try {
+                        const parsed = JSON.parse(imagesAttr);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            return parsed;
+                        }
+                    } catch (e) {
+                        // If not JSON, treat as comma-separated
+                        const images = imagesAttr.split(',').map(img => img.trim()).filter(img => img);
+                        if (images.length > 0) {
+                            return images;
+                        }
+                    }
+                }
+                
+                // Fallback to single image
+                if (imageAttr) {
+                    return [imageAttr];
+                }
+                
+                if (fallbackImage) {
+                    return [fallbackImage];
+                }
+                
+                return [];
+            }
+            
+            // Display images in modal
+            function displayImages(images, title) {
+                if (!modalImageContainer) return;
+                
+                modalImageContainer.innerHTML = '';
+                currentImages = images;
+                currentImageIndex = 0;
+                
+                if (images.length === 0) {
+                    return;
+                }
+                
+                // Create image elements
+                images.forEach((src, index) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `${title} - Image ${index + 1}`;
+                    img.className = 'portfolio-modal-image';
+                    if (index > 0) {
+                        img.classList.add('hidden');
+                    }
+                    modalImageContainer.appendChild(img);
+                });
+                
+                // Show/hide navigation buttons
+                console.log('Images count:', images.length);
+                if (images.length > 1) {
+                    console.log('Showing navigation for multiple images');
+                    if (modalPrevBtn) {
+                        modalPrevBtn.classList.remove('hidden');
+                        modalPrevBtn.style.display = 'flex';
+                        modalPrevBtn.style.visibility = 'visible';
+                        modalPrevBtn.style.opacity = '1';
+                    }
+                    if (modalNextBtn) {
+                        modalNextBtn.classList.remove('hidden');
+                        modalNextBtn.style.display = 'flex';
+                        modalNextBtn.style.visibility = 'visible';
+                        modalNextBtn.style.opacity = '1';
+                    }
+                    if (modalImageCounter) {
+                        modalImageCounter.classList.remove('hidden');
+                        modalImageCounter.style.display = 'block';
+                        modalImageCounter.style.visibility = 'visible';
+                    }
+                    if (modalThumbnails) {
+                        modalThumbnails.classList.remove('hidden');
+                        modalThumbnails.style.display = 'flex';
+                        modalThumbnails.style.visibility = 'visible';
+                    }
+                    updateImageCounter();
+                    createThumbnails(images, title);
+                } else {
+                    console.log('Hiding navigation for single image');
+                    if (modalPrevBtn) {
+                        modalPrevBtn.classList.add('hidden');
+                        modalPrevBtn.style.display = 'none';
+                    }
+                    if (modalNextBtn) {
+                        modalNextBtn.classList.add('hidden');
+                        modalNextBtn.style.display = 'none';
+                    }
+                    if (modalImageCounter) {
+                        modalImageCounter.classList.add('hidden');
+                        modalImageCounter.style.display = 'none';
+                    }
+                    if (modalThumbnails) {
+                        modalThumbnails.classList.add('hidden');
+                        modalThumbnails.style.display = 'none';
+                    }
+                }
+            }
+            
+            // Create thumbnails
+            function createThumbnails(images, title) {
+                if (!modalThumbnails) return;
+                
+                modalThumbnails.innerHTML = '';
+                
+                images.forEach((src, index) => {
+                    const thumbnail = document.createElement('div');
+                    thumbnail.className = 'portfolio-modal-thumbnail' + (index === 0 ? ' active' : '');
+                    thumbnail.addEventListener('click', () => goToImage(index));
+                    
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `${title} - Thumbnail ${index + 1}`;
+                    thumbnail.appendChild(img);
+                    
+                    modalThumbnails.appendChild(thumbnail);
+                });
+            }
+            
+            // Update image counter
+            function updateImageCounter() {
+                if (modalImageCounter && currentImages.length > 1) {
+                    modalImageCounter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+                }
+            }
+            
+            // Show specific image
+            function showImage(index) {
+                if (!modalImageContainer) return;
+                
+                const images = modalImageContainer.querySelectorAll('.portfolio-modal-image');
+                
+                if (images.length === 0) return;
+                
+                // Hide all images
+                images.forEach(img => img.classList.add('hidden'));
+                
+                // Show selected image
+                if (images[index]) {
+                    images[index].classList.remove('hidden');
+                }
+                
+                // Update thumbnails
+                if (modalThumbnails) {
+                    const thumbnails = modalThumbnails.querySelectorAll('.portfolio-modal-thumbnail');
+                    thumbnails.forEach((thumb, i) => {
+                        if (i === index) {
+                            thumb.classList.add('active');
+                        } else {
+                            thumb.classList.remove('active');
+                        }
+                    });
+                }
+                
+                currentImageIndex = index;
+                updateImageCounter();
+            }
+            
+            // Navigate to next image
+            function nextImage() {
+                if (currentImages.length > 1 && modalImageContainer) {
+                    const nextIndex = (currentImageIndex + 1) % currentImages.length;
+                    showImage(nextIndex);
+                }
+            }
+            
+            // Navigate to previous image
+            function prevImage() {
+                if (currentImages.length > 1 && modalImageContainer) {
+                    const prevIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+                    showImage(prevIndex);
+                }
+            }
+            
+            // Navigate to specific image
+            function goToImage(index) {
+                if (index >= 0 && index < currentImages.length && modalImageContainer) {
+                    showImage(index);
+                }
+            }
+            
+            // Close modal function
+            function closeModalFunc() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                currentImages = [];
+                currentImageIndex = 0;
+            }
+            
+            // Open modal when portfolio item is clicked
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Get data attributes - prioritize data attributes over HTML content
+                    const title = this.getAttribute('data-title') || this.querySelector('h3')?.textContent?.trim() || 'Project';
+                    const description = this.getAttribute('data-description') || this.querySelector('p')?.textContent?.trim() || 'Project details';
+                    const images = parseImages(this);
+                    const category = this.getAttribute('data-category') || 'all';
+                    
+                    // Debug log
+                    console.log('Opening modal:', { title, description: description.substring(0, 50) + '...', category, imagesCount: images.length });
+                    
+                    // Set modal content - ensure we're using the data attributes
+                    if (modalTitle) {
+                        modalTitle.textContent = title;
+                        modalTitle.innerHTML = title; // Use innerHTML to ensure it updates
+                    }
+                    if (modalDescription) {
+                        modalDescription.textContent = description;
+                        modalDescription.innerHTML = description; // Use innerHTML to ensure it updates
+                    }
+                    
+                    // Display images
+                    displayImages(images, title);
+                    
+                    // Set category badge
+                    const categoryNames = {
+                        'webapp': 'Web Applications',
+                        'website': 'Websites',
+                        'app': 'Applications',
+                        'all': 'All'
+                    };
+                    if (modalCategory) {
+                        modalCategory.textContent = categoryNames[category] || category;
+                        modalCategory.innerHTML = categoryNames[category] || category;
+                    }
+                    
+                    // Force reflow to ensure modal updates
+                    void modal.offsetWidth;
+                    
+                    // Show modal
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Navigation buttons
+            if (modalPrevBtn) {
+                modalPrevBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    prevImage();
+                });
+            }
+            
+            if (modalNextBtn) {
+                modalNextBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    nextImage();
+                });
+            }
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (!modal.classList.contains('active')) return;
+                
+                if (e.key === 'Escape') {
+                    closeModalFunc();
+                } else if (e.key === 'ArrowLeft') {
+                    prevImage();
+                } else if (e.key === 'ArrowRight') {
+                    nextImage();
+                }
+            });
+            
+            // Close modal button
+            if (closeModal) {
+                closeModal.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeModalFunc();
+                });
+            }
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModalFunc();
+                }
+            });
+        });
+    </script>
+    
+    <!-- Portfolio Modal -->
+    <div id="portfolioModal" class="portfolio-modal">
+        <div class="portfolio-modal-content">
+            <div class="portfolio-modal-header">
+                <h2 id="modalTitle" class="portfolio-modal-title"></h2>
+                <button id="closeModal" class="portfolio-modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="portfolio-modal-body">
+                <div class="portfolio-modal-image-container">
+                    <div id="modalImageContainer"></div>
+                    <button id="modalPrevBtn" class="portfolio-modal-nav prev hidden" aria-label="Previous image">‹</button>
+                    <button id="modalNextBtn" class="portfolio-modal-nav next hidden" aria-label="Next image">›</button>
+                    <div id="modalImageCounter" class="portfolio-modal-image-counter hidden"></div>
+                </div>
+                <div id="modalThumbnails" class="portfolio-modal-thumbnails hidden"></div>
+                <span id="modalCategory" class="portfolio-modal-category"></span>
+                <p id="modalDescription" class="portfolio-modal-description"></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

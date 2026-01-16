@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" class="ac-dc-diagram">
+  <defs>
+    <linearGradient id="acGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff0000;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff0000;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4ecdc4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#44a08d;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#0f172a"/>
+  
+  <!-- Title -->
+  <text x="600" y="50" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    AC Coupling vs DC Coupling
+  </text>
+  
+  <!-- AC Coupling Section (Left) -->
+  <g id="acSection">
+    <!-- AC Title -->
+    <text x="300" y="120" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ff0000" text-anchor="middle">
+      AC Coupling
+    </text>
+    
+    <!-- Solar Panels -->
+    <g id="solarPanels">
+      <rect x="100" y="180" width="120" height="80" fill="#ffd700" rx="5" class="solar-panel"/>
+      <rect x="240" y="180" width="120" height="80" fill="#ffd700" rx="5" class="solar-panel"/>
+      <text x="200" y="235" font-family="Arial, sans-serif" font-size="14" fill="#000" text-anchor="middle" font-weight="bold">Solar Panels</text>
+    </g>
+    
+    <!-- AC Inverter -->
+    <rect x="150" y="300" width="140" height="100" fill="url(#acGradient)" rx="10" class="inverter" filter="url(#glow)"/>
+    <text x="220" y="345" font-family="Arial, sans-serif" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">AC Inverter</text>
+    <text x="220" y="370" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">(Existing)</text>
+    
+    <!-- AC Wave Animation -->
+    <path id="acWave" d="M 100 450 Q 150 400, 200 450 T 300 450" stroke="url(#acGradient)" stroke-width="4" fill="none" class="ac-wave"/>
+    <path d="M 100 450 Q 150 400, 200 450 T 300 450" stroke="url(#acGradient)" stroke-width="4" fill="none" class="ac-wave" style="opacity:0.5;transform:translateY(20px)"/>
+    
+    <!-- Battery (Atmoce) -->
+    <rect x="120" y="500" width="200" height="120" fill="#1e40af" rx="10" class="battery" filter="url(#glow)"/>
+    <text x="220" y="535" font-family="Arial, sans-serif" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">Atmoce Battery</text>
+    <text x="220" y="560" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">AC Coupling</text>
+    <text x="220" y="585" font-family="Arial, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">✓ Any Brand Compatible</text>
+    
+    <!-- AC Connection Lines -->
+    <line x1="220" y1="400" x2="220" y2="500" stroke="#ff0000" stroke-width="3" class="connection-line" stroke-dasharray="5,5">
+      <animate attributeName="stroke-dashoffset" values="0;10" dur="1s" repeatCount="indefinite"/>
+    </line>
+    
+    <!-- Advantages -->
+    <g id="acAdvantages">
+      <text x="220" y="680" font-family="Arial, sans-serif" font-size="16" fill="#4ade80" text-anchor="middle" font-weight="bold">✓ Advantages:</text>
+      <text x="220" y="710" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• Works with existing inverter</text>
+      <text x="220" y="735" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• No need to replace system</text>
+      <text x="220" y="760" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• Easy installation</text>
+    </g>
+  </g>
+  
+  <!-- Divider -->
+  <line x1="600" y1="150" x2="600" y2="750" stroke="#374151" stroke-width="2" stroke-dasharray="10,5"/>
+  <text x="600" y="140" font-family="Arial, sans-serif" font-size="20" fill="#9ca3af" text-anchor="middle">VS</text>
+  
+  <!-- DC Coupling Section (Right) -->
+  <g id="dcSection">
+    <!-- DC Title -->
+    <text x="900" y="120" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#4ecdc4" text-anchor="middle">
+      DC Coupling
+    </text>
+    
+    <!-- Solar Panels -->
+    <g id="dcSolarPanels">
+      <rect x="800" y="180" width="120" height="80" fill="#ffd700" rx="5" class="solar-panel"/>
+      <rect x="940" y="180" width="120" height="80" fill="#ffd700" rx="5" class="solar-panel"/>
+      <text x="900" y="235" font-family="Arial, sans-serif" font-size="14" fill="#000" text-anchor="middle" font-weight="bold">Solar Panels</text>
+    </g>
+    
+    <!-- DC Inverter -->
+    <rect x="850" y="300" width="140" height="100" fill="url(#dcGradient)" rx="10" class="inverter" filter="url(#glow)"/>
+    <text x="920" y="345" font-family="Arial, sans-serif" font-size="16" fill="#fff" text-anchor="middle" font-weight="bold">DC Inverter</text>
+    <text x="920" y="370" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">(Must Replace)</text>
+    
+    <!-- DC Straight Line -->
+    <line x1="850" y1="450" x2="990" y2="450" stroke="url(#dcGradient)" stroke-width="4" class="dc-line">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </line>
+    
+    <!-- Battery (DC) -->
+    <rect x="870" y="500" width="200" height="120" fill="#1e40af" rx="10" class="battery" filter="url(#glow)"/>
+    <text x="970" y="535" font-family="Arial, sans-serif" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">DC Battery</text>
+    <text x="970" y="560" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">DC Coupling</text>
+    <text x="970" y="585" font-family="Arial, sans-serif" font-size="12" fill="#f87171" text-anchor="middle">✗ Requires New Inverter</text>
+    
+    <!-- DC Connection Lines -->
+    <line x1="920" y1="400" x2="920" y2="500" stroke="#4ecdc4" stroke-width="3" class="connection-line" stroke-dasharray="5,5">
+      <animate attributeName="stroke-dashoffset" values="0;10" dur="1s" repeatCount="indefinite"/>
+    </line>
+    
+    <!-- Disadvantages -->
+    <g id="dcDisadvantages">
+      <text x="970" y="680" font-family="Arial, sans-serif" font-size="16" fill="#f87171" text-anchor="middle" font-weight="bold">✗ Disadvantages:</text>
+      <text x="970" y="710" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• Must replace existing inverter</text>
+      <text x="970" y="735" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• Higher installation cost</text>
+      <text x="970" y="760" font-family="Arial, sans-serif" font-size="14" fill="#fff" text-anchor="middle">• More complex setup</text>
+    </g>
+  </g>
+  
+  <!-- Animated Particles -->
+  <circle cx="220" cy="450" r="3" fill="#ff0000" opacity="0.8" class="particle">
+    <animate attributeName="cy" values="450;500;450" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="920" cy="450" r="3" fill="#4ecdc4" opacity="0.8" class="particle">
+    <animate attributeName="cy" values="450;500;450" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+  </circle>
+  
+  <!-- CSS Animations will be added via style tag -->
+  <style>
+    .ac-dc-diagram {
+      width: 100%;
+      height: auto;
+    }
+    
+    .solar-panel {
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .inverter {
+      animation: glow 2s ease-in-out infinite;
+    }
+    
+    .battery {
+      animation: batteryCharge 3s ease-in-out infinite;
+    }
+    
+    .ac-wave {
+      animation: waveMove 2s linear infinite;
+    }
+    
+    .connection-line {
+      animation: flow 1s linear infinite;
+    }
+    
+    .particle {
+      animation: float 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+    
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 5px currentColor); }
+      50% { filter: drop-shadow(0 0 15px currentColor); }
+    }
+    
+    @keyframes batteryCharge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(200px); }
+    }
+    
+    @keyframes flow {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 10; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</svg>
+

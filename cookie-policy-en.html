@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy - NTECH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Prompt', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #AB000D;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        h2 {
+            color: #1f2937;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #AB000D;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .last-updated {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+        .cookie-type {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .cookie-type h3 {
+            color: #AB000D;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <p class="last-updated">Last updated: <span id="last-updated-date"></span></p>
+        
+        <h1>Cookie Policy</h1>
+        
+        <h2>What are Cookies?</h2>
+        <p>Cookies are small text files that websites store on your device when you visit them.</p>
+        
+        <h2>Types of Cookies We Use</h2>
+        
+        <div class="cookie-type">
+            <h3>1. Necessary Cookies</h3>
+            <p>These cookies are essential for the website to function properly and cannot be disabled.</p>
+            <ul>
+                <li>Cookies for cookie consent</li>
+                <li>Security cookies</li>
+            </ul>
+        </div>
+        
+        <div class="cookie-type">
+            <h3>2. Analytics Cookies</h3>
+            <p>These cookies help us analyze website usage to improve user experience.</p>
+            <ul>
+                <li>Google Analytics (if used)</li>
+                <li>User behavior analysis cookies</li>
+            </ul>
+        </div>
+        
+        <div class="cookie-type">
+            <h3>3. Marketing Cookies</h3>
+            <p>These cookies are used to display relevant advertisements to you.</p>
+            <ul>
+                <li>Facebook Pixel (if used)</li>
+                <li>Conversion tracking cookies</li>
+            </ul>
+        </div>
+        
+        <h2>Managing Cookies</h2>
+        <p>You can manage your cookie settings at any time by:</p>
+        <ul>
+            <li>Clicking the "Cookie Settings" button in the cookie banner</li>
+            <li>Clearing localStorage data in your browser</li>
+            <li>Adjusting settings in your browser</li>
+        </ul>
+        
+        <h2>Contact Us</h2>
+        <p>If you have any questions about this cookie policy, please contact us at:</p>
+        <p>
+            Email: nsolarcell@gmail.com<br>
+            Phone: 02-121-7170
+        </p>
+    </div>
+    
+    <script>
+        document.getElementById('last-updated-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
+
